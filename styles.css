@@ -1522,10 +1522,12 @@ section {
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 8px;
 }
-.transfer-provider-grid a {
+.transfer-provider-grid > div {
   display: grid;
-  min-height: 82px;
-  place-items: center;
+  grid-template-rows: 82px auto;
+  gap: 8px;
+  min-width: 0;
+  padding: 5px;
   overflow: hidden;
   border: 1px solid var(--bd);
   border-radius: 8px;
@@ -1536,9 +1538,12 @@ section {
   height: 82px;
   object-fit: cover;
 }
-.transfer-pay-button {
+.transfer-provider-button {
   width: 100%;
-  margin-top: 10px;
+  min-height: 36px;
+  padding: 7px 4px;
+  font-size: 0.62rem;
+  line-height: 1.2;
   text-align: center;
 }
 .donation-form {
