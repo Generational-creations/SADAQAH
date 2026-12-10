@@ -1380,7 +1380,7 @@ section {
   font-size: 0.78rem;
 }
 .giving-payment-step .payment-options {
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   margin: 9px 0;
 }
 .giving-payment-step .payment-option {
@@ -1402,6 +1402,9 @@ section {
   background: #f5f7f5;
 }
 @media (max-width: 760px) {
+  .giving-payment-step .payment-options {
+    grid-template-columns: 1fr;
+  }
   .giving-section {
     padding: 42px 0;
   }
@@ -1502,6 +1505,41 @@ section {
 }
 .payment-panel {
   padding-top: 4px;
+}
+.transfer-options {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--bd);
+}
+.transfer-options > p {
+  margin: 0 0 8px;
+  color: var(--mut);
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+.transfer-provider-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.transfer-provider-grid a {
+  display: grid;
+  min-height: 82px;
+  place-items: center;
+  overflow: hidden;
+  border: 1px solid var(--bd);
+  border-radius: 8px;
+  background: #fff;
+}
+.transfer-provider-grid img {
+  width: 100%;
+  height: 82px;
+  object-fit: cover;
+}
+.transfer-pay-button {
+  width: 100%;
+  margin-top: 10px;
+  text-align: center;
 }
 .donation-form {
   display: grid;

@@ -211,7 +211,11 @@ paymentOptions.forEach(function(option){
         var firstInput=panel.querySelector('input:not([type="hidden"]):not([readonly])');
         if(firstInput)firstInput.focus();
       }
-      setPaymentMessage(option.dataset.payment==='Bank'?'Bank details':'Mobile money details');
+      setPaymentMessage(option.dataset.payment==='Bank'
+        ?'Bank details'
+        :option.dataset.payment==='International transfer'
+          ?'International transfer details'
+          :'Mobile money details');
     }
   });
 });
@@ -227,6 +231,25 @@ document.querySelectorAll('.donation-form').forEach(function(form){
     setPaymentMessage(method==='Bank'
       ? 'Monthly bank transfer details are not connected yet. Please contact us to arrange your gift.'
       : 'Your monthly gift is selected. Mobile money checkout is not connected yet.');
+  });
+});
+document.querySelectorAll('[data-pay-now]').forEach(function(button){
+  button.addEventListener('click',function(event){
+    event.preventDefault();
+    var card=button.closest('.giving-card');
+    var amount=card?card.querySelector('.donation-form input[name="amount"]').value:'';
+    var program=card?card.querySelector('.donation-form input[name="program"]').value:'';
+    var message=[
+      'Hello SADAQAH Support Team,',
+      '',
+      'I would like to make a donation.',
+      'Program: '+program,
+      'Amount: GBP £'+amount,
+      'Payment method: MoneyGram / Ria / Western Union',
+      '',
+      'Please send me the recipient details and payment instructions.'
+    ].join('\n');
+    window.open('https://wa.me/256704437653?text='+encodeURIComponent(message),'_blank','noopener,noreferrer');
   });
 });
 var timelineItems=document.querySelectorAll('.timeline-item');

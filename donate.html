@@ -198,6 +198,15 @@
                       <span>Bank</span>
                       <span class="payment-chevron" aria-hidden="true">+</span>
                     </button>
+                    <button class="payment-option" type="button" aria-expanded="false" aria-controls="international-transfer-panel" data-payment="International transfer">
+                      <span class="payment-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24">
+                          <path d="M4 8h15M15 4l4 4-4 4M20 16H5m4-4-4 4 4 4"></path>
+                        </svg>
+                      </span>
+                      <span>International transfer</span>
+                      <span class="payment-chevron" aria-hidden="true">+</span>
+                    </button>
                   </div>
 
                   <div class="payment-panel" id="mobile-money-panel" hidden>
@@ -222,6 +231,24 @@
                       </label>
                       <button class="btn red" type="submit">Continue with mobile money</button>
                     </form>
+                  </div>
+
+                  <div class="payment-panel" id="international-transfer-panel" hidden>
+                    <div class="transfer-options" aria-label="International money transfer providers">
+                      <p>Choose a transfer provider, then contact us for recipient details.</p>
+                      <div class="transfer-provider-grid">
+                        <a href="https://www.moneygram.com/" target="_blank" rel="noopener noreferrer" aria-label="Open MoneyGram">
+                          <img src="money gram.jpg" alt="MoneyGram" />
+                        </a>
+                        <a href="https://www.riamoneytransfer.com/" target="_blank" rel="noopener noreferrer" aria-label="Open Ria Money Transfer">
+                          <img src="ria.jpg" alt="Ria Money Transfer" />
+                        </a>
+                        <a href="https://www.westernunion.com/" target="_blank" rel="noopener noreferrer" aria-label="Open Western Union">
+                          <img src="union.jpg" alt="Western Union" />
+                        </a>
+                      </div>
+                      <a class="btn red transfer-pay-button" href="#" data-pay-now>Pay now via WhatsApp</a>
+                    </div>
                   </div>
 
                   <div class="payment-panel" id="bank-panel" hidden>
