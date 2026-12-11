@@ -144,15 +144,18 @@ header.is-scrolled .nav .logo small {
   margin-top: 3px;
 }
 .nav .logo {
-  font: 700 0.95rem var(--sans);
-  letter-spacing: 0.02em;
-  color: #17231d;
+  display: block;
+  flex: 0 0 150px;
+  width: 150px;
+  height: 50px;
+  overflow: hidden;
 }
-.nav .logo small {
-  font: 500 0.4rem var(--sans);
-  letter-spacing: 0.18em;
-  color: #526158;
-  margin-top: 2px;
+.brand-logo-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
 }
 .links {
   display: flex;
@@ -832,23 +835,44 @@ section {
   margin-top: 34px;
 }
 .about-card {
+  position: relative;
+  isolation: isolate;
   min-height: 210px;
   padding: 28px;
-  border: 1px solid #e1e7e3;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.22);
   border-radius: 14px;
-  background: #fff;
-  box-shadow: 0 18px 40px rgba(14, 59, 38, 0.08);
+  background-color: #173a2b;
+  background-size: cover;
+  background-position: center;
+  box-shadow: 0 18px 40px rgba(14, 59, 38, 0.16);
+  color: #fff;
+}
+.about-card:nth-child(1) {
+  background-image:
+    linear-gradient(135deg, rgba(12, 35, 25, 0.84), rgba(12, 35, 25, 0.52)),
+    url("images/IMG-20261114-WA0137.jpg");
+}
+.about-card:nth-child(2) {
+  background-image:
+    linear-gradient(135deg, rgba(12, 35, 25, 0.84), rgba(12, 35, 25, 0.52)),
+    url("images/IMG-20261114-WA0152.jpg");
+}
+.about-card:nth-child(3) {
+  background-image:
+    linear-gradient(135deg, rgba(12, 35, 25, 0.84), rgba(12, 35, 25, 0.52)),
+    url("images/IMG-20261114-WA0143.jpg");
 }
 .about-card .eyebrow {
-  color: var(--red);
+  color: #b6e4c4;
 }
 .about-card h2 {
   margin: 10px 0 8px;
-  color: var(--ink);
+  color: #fff;
   font-size: 1.35rem;
 }
 .about-card p {
-  color: var(--mut);
+  color: rgba(255, 255, 255, 0.9);
   line-height: 1.7;
 }
 @media (max-width: 760px) {
@@ -1791,18 +1815,14 @@ footer.dark h4 {
 }
 .footer-brand {
   display: grid;
-  grid-template-columns: 48px 1fr;
-  align-items: center;
-  column-gap: 12px;
-}
-.footer-logo {
-  width: 48px;
-  height: 48px;
-  grid-row: 1 / span 2;
-  border-radius: 8px;
+  grid-template-columns: 1fr;
 }
 .footer-brand .logo {
+  display: block;
   align-self: end;
+  width: 168px;
+  height: 56px;
+  overflow: hidden;
 }
 .footer-brand .muted {
   grid-column: 1 / -1;

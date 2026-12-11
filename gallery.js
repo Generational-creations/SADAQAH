@@ -1,5 +1,6 @@
 (function () {
   var fieldImages = [
+    "SD.jpg",
     "IMG-20261114-WA0127.jpg",
     "IMG-20261114-WA0128.jpg",
     "IMG-20261114-WA0129.jpg",
@@ -41,7 +42,10 @@
     var image = document.createElement("div");
     image.className = "ph";
     image.setAttribute("role", "img");
-    image.setAttribute("aria-label", "Field photo " + (index + 1));
+    image.setAttribute(
+      "aria-label",
+      name === "SD.jpg" ? "SADAQAH logo" : "Field photo " + index
+    );
     image.style.backgroundImage = 'url("images/' + name + '")';
     grid.appendChild(image);
   });
