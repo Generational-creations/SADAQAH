@@ -137,18 +137,23 @@
       userPaused = !userPaused;
       updateAutoplayToggles();
     });
-    carousel.addEventListener("pointerenter", function () {
-      hoverPaused = true;
+    carousel.addEventListener("pointerenter", function (event) {
+      if (event.pointerType === "mouse") hoverPaused = true;
     });
-    carousel.addEventListener("pointerleave", function () {
-      hoverPaused = false;
+    carousel.addEventListener("pointerleave", function (event) {
+      if (event.pointerType === "mouse") hoverPaused = false;
     });
-    carousel.addEventListener("focusin", function () {
-      focusPaused = true;
+    carousel.addEventListener("pointerdown", function () {
+      focusPaused = false;
+    });
+    carousel.addEventListener("focusin", function (event) {
+      focusPaused = event.target.matches(":focus-visible");
     });
     carousel.addEventListener("focusout", function () {
       window.setTimeout(function () {
-        focusPaused = carousel.contains(document.activeElement);
+        focusPaused =
+          carousel.contains(document.activeElement) &&
+          document.activeElement.matches(":focus-visible");
       }, 0);
     });
     track.addEventListener("wheel", noteManualInteraction, { passive: true });
