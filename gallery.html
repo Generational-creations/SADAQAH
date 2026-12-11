@@ -65,11 +65,50 @@
       </div>
       <div class="wrap gallery-section">
         <p class="eyebrow">FROM THE FIELD</p>
-        <div id="field-gallery" class="grid" aria-live="polite"></div>
+        <div class="gallery-carousel" data-gallery-carousel>
+          <div class="gallery-carousel-controls" role="group" aria-label="Field photo controls">
+            <button class="gallery-scroll-button" type="button" data-gallery-prev aria-label="Previous photos">
+              <span aria-hidden="true">←</span>
+            </button>
+            <button class="gallery-autoplay-toggle" type="button" data-gallery-toggle aria-pressed="false">
+              Pause auto-scroll
+            </button>
+            <button class="gallery-scroll-button" type="button" data-gallery-next aria-label="Next photos">
+              <span aria-hidden="true">→</span>
+            </button>
+          </div>
+          <div
+            id="field-gallery"
+            class="gallery-carousel-track"
+            role="region"
+            aria-roledescription="carousel"
+            aria-label="Photos from the field"
+            tabindex="0"
+          ></div>
+        </div>
       </div>
       <div class="wrap campaigns-section">
         <p class="eyebrow">CAMPAIGNS</p>
-        <div class="posters">
+        <div class="gallery-carousel" data-gallery-carousel>
+          <div class="gallery-carousel-controls" role="group" aria-label="Campaign poster controls">
+            <button class="gallery-scroll-button" type="button" data-gallery-prev aria-label="Previous campaign posters">
+              <span aria-hidden="true">←</span>
+            </button>
+            <button class="gallery-autoplay-toggle" type="button" data-gallery-toggle aria-pressed="false">
+              Pause auto-scroll
+            </button>
+            <button class="gallery-scroll-button" type="button" data-gallery-next aria-label="Next campaign posters">
+              <span aria-hidden="true">→</span>
+            </button>
+          </div>
+          <div
+            id="campaign-gallery"
+            class="posters gallery-carousel-track"
+            role="region"
+            aria-roledescription="carousel"
+            aria-label="Campaign posters"
+            tabindex="0"
+          >
           <figure class="campaign-poster">
             <img
               src="images/posters/IMG-20261114-WA0167.jpg"
@@ -238,6 +277,7 @@
               decoding="async"
             />
           </figure>
+        </div>
         </div>
       </div>
     </main>

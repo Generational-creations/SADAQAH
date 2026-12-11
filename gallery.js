@@ -1,7 +1,6 @@
 (function () {
   var fieldImages = [
     "SD.jpg",
-    "IMG-20261114-WA0127.jpg",
     "IMG-20261114-WA0128.jpg",
     "IMG-20261114-WA0129.jpg",
     "IMG-20261114-WA0130.jpg",
@@ -40,7 +39,7 @@
 
   fieldImages.forEach(function (name, index) {
     var image = document.createElement("div");
-    image.className = "ph";
+    image.className = "ph gallery-slide";
     image.setAttribute("role", "img");
     image.setAttribute(
       "aria-label",
@@ -49,6 +48,135 @@
     image.style.backgroundImage = 'url("images/' + name + '")';
     grid.appendChild(image);
   });
+
+  var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  var userPaused = reducedMotion.matches;
+  var manualPauseUntil = 0;
+  var carouselStates = [];
+
+  function updateAutoplayToggles() {
+    carouselStates.forEach(function (state) {
+      state.updateAutoplayToggle();
+    });
+  }
+
+  function moveCarousels(direction) {
+    carouselStates.forEach(function (state) {
+      state.moveGallery(direction);
+    });
+  }
+
+  function noteManualInteraction() {
+    manualPauseUntil = Date.now() + 5000;
+  }
+
+  function setupCarousel(carousel) {
+    var track = carousel.querySelector(".gallery-carousel-track");
+    var previousButton = carousel.querySelector("[data-gallery-prev]");
+    var nextButton = carousel.querySelector("[data-gallery-next]");
+    var autoplayToggle = carousel.querySelector("[data-gallery-toggle]");
+    var hoverPaused = false;
+    var focusPaused = false;
+    var slides = track.querySelectorAll(".gallery-slide, .campaign-poster");
+
+    if ("IntersectionObserver" in window) {
+      track.setAttribute("data-transition-ready", "true");
+      var slideObserver = new IntersectionObserver(
+        function (entries) {
+          entries.forEach(function (entry) {
+            entry.target.classList.toggle(
+              "is-current",
+              entry.isIntersecting && entry.intersectionRatio >= 0.65
+            );
+          });
+        },
+        { root: track, threshold: 0.65 }
+      );
+      slides.forEach(function (slide) {
+        slideObserver.observe(slide);
+      });
+    }
+
+    function updateAutoplayToggle() {
+      autoplayToggle.textContent = userPaused ? "Resume auto-scroll" : "Pause auto-scroll";
+      autoplayToggle.setAttribute("aria-pressed", String(userPaused));
+      autoplayToggle.setAttribute(
+        "aria-label",
+        userPaused ? "Resume automatic photo scrolling" : "Pause automatic photo scrolling"
+      );
+    }
+
+    function moveGallery(direction) {
+      var firstSlide = track.querySelector(".gallery-slide, .campaign-poster");
+      var maxScroll = track.scrollWidth - track.clientWidth;
+      if (!firstSlide || maxScroll <= 0) return;
+
+      var styles = window.getComputedStyle(track);
+      var gap = parseFloat(styles.columnGap) || parseFloat(styles.gap) || 0;
+      var distance = firstSlide.getBoundingClientRect().width + gap;
+      var behavior = reducedMotion.matches ? "auto" : "smooth";
+
+      if (direction > 0 && track.scrollLeft >= maxScroll - 8) {
+        track.scrollTo({ left: 0, behavior: behavior });
+      } else if (direction < 0 && track.scrollLeft <= 8) {
+        track.scrollTo({ left: maxScroll, behavior: behavior });
+      } else {
+        track.scrollBy({ left: direction * distance, behavior: behavior });
+      }
+    }
+
+    previousButton.addEventListener("click", function () {
+      noteManualInteraction();
+      moveCarousels(-1);
+    });
+    nextButton.addEventListener("click", function () {
+      noteManualInteraction();
+      moveCarousels(1);
+    });
+    autoplayToggle.addEventListener("click", function () {
+      userPaused = !userPaused;
+      updateAutoplayToggles();
+    });
+    carousel.addEventListener("pointerenter", function () {
+      hoverPaused = true;
+    });
+    carousel.addEventListener("pointerleave", function () {
+      hoverPaused = false;
+    });
+    carousel.addEventListener("focusin", function () {
+      focusPaused = true;
+    });
+    carousel.addEventListener("focusout", function () {
+      window.setTimeout(function () {
+        focusPaused = carousel.contains(document.activeElement);
+      }, 0);
+    });
+    track.addEventListener("wheel", noteManualInteraction, { passive: true });
+    track.addEventListener("touchstart", noteManualInteraction, { passive: true });
+    track.addEventListener("pointerdown", noteManualInteraction);
+    carouselStates.push({
+      moveGallery: moveGallery,
+      updateAutoplayToggle: updateAutoplayToggle,
+      isInteractionPaused: function () {
+        return hoverPaused || focusPaused;
+      },
+    });
+    updateAutoplayToggle();
+  }
+
+  document.querySelectorAll("[data-gallery-carousel]").forEach(setupCarousel);
+  reducedMotion.addEventListener("change", function (event) {
+    userPaused = event.matches;
+    updateAutoplayToggles();
+  });
+  window.setInterval(function () {
+    var temporarilyPaused = carouselStates.some(function (state) {
+      return state.isInteractionPaused();
+    });
+    if (!userPaused && !temporarilyPaused && Date.now() >= manualPauseUntil) {
+      moveCarousels(1);
+    }
+  }, 4500);
 
   function setMenuOpen(open) {
     menuButton.setAttribute("aria-expanded", String(open));
