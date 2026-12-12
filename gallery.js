@@ -60,12 +60,6 @@
     });
   }
 
-  function moveCarousels(direction) {
-    carouselStates.forEach(function (state) {
-      state.moveGallery(direction);
-    });
-  }
-
   function noteManualInteraction() {
     manualPauseUntil = Date.now() + 5000;
   }
@@ -127,11 +121,11 @@
 
     previousButton.addEventListener("click", function () {
       noteManualInteraction();
-      moveCarousels(-1);
+      moveGallery(-1);
     });
     nextButton.addEventListener("click", function () {
       noteManualInteraction();
-      moveCarousels(1);
+      moveGallery(1);
     });
     autoplayToggle.addEventListener("click", function () {
       userPaused = !userPaused;
@@ -170,6 +164,7 @@
   }
 
   document.querySelectorAll("[data-gallery-carousel]").forEach(setupCarousel);
+  var autoplayCarouselIndex = 0;
   reducedMotion.addEventListener("change", function (event) {
     userPaused = event.matches;
     updateAutoplayToggles();
@@ -178,10 +173,16 @@
     var temporarilyPaused = carouselStates.some(function (state) {
       return state.isInteractionPaused();
     });
-    if (!userPaused && !temporarilyPaused && Date.now() >= manualPauseUntil) {
-      moveCarousels(1);
+    if (
+      !userPaused &&
+      !temporarilyPaused &&
+      Date.now() >= manualPauseUntil &&
+      carouselStates.length
+    ) {
+      carouselStates[autoplayCarouselIndex].moveGallery(1);
+      autoplayCarouselIndex = (autoplayCarouselIndex + 1) % carouselStates.length;
     }
-  }, 4500);
+  }, 1000);
 
   function setMenuOpen(open) {
     menuButton.setAttribute("aria-expanded", String(open));
