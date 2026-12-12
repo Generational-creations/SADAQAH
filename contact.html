@@ -12,6 +12,15 @@
       content="default-src 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; script-src 'self' https://cdn.gtranslate.net; connect-src https://translate.googleapis.com https://translate-pa.googleapis.com https://translate.google.com https://*.gtranslate.net; frame-src https://translate.google.com https://*.gtranslate.net; img-src 'self' data:; media-src 'self'; base-uri 'none'; form-action 'none'"
     />
     <title>Contact | SADAQAH Initiative Foundation</title>
+    <meta name="description" content="Contact Sadaqah Initiative Foundation about donations, volunteering, partnerships and community projects." />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Contact | SADAQAH Initiative Foundation" />
+    <meta property="og:description" content="Get in touch by email or WhatsApp, or send an enquiry using the contact form." />
+    <meta property="og:url" content="https://www.sadaqahinitiative.org/contact.html" />
+    <meta property="og:image" content="https://www.sadaqahinitiative.org/images/SD.jpg" />
+    <meta name="twitter:card" content="summary" />
+    <link rel="canonical" href="https://www.sadaqahinitiative.org/contact.html" />
+    <link rel="icon" href="images/SD.jpg" type="image/jpeg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link
       href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600&family=Inter:wght@400;500;600;700&display=swap"
@@ -92,7 +101,7 @@
               </li>
               <li>
                 <span class="label">Office:</span>
-                  <span> Uganda-EastAfrica.</span>
+                  <span>Uganda and East Africa</span>
               </li>
               <li>
                 <span class="label">Hours</span>
@@ -104,26 +113,30 @@
           <div class="contact-card form-panel">
             <p class="eyebrow">SEND A MESSAGE</p>
             <h2>Share your idea.</h2>
-            <form class="contact-form">
+            <form class="contact-form" data-contact-form>
               <div class="field-row">
                 <label>
                   Full name
-                  <input type="text" name="name" placeholder="Your name" />
+                  <input type="text" name="name" autocomplete="name" placeholder="Your name" required />
                 </label>
                 <label>
                   Email
-                  <input type="email" name="email" placeholder="you@example.com" />
+                  <input type="email" name="email" autocomplete="email" placeholder="you@example.com" required />
                 </label>
               </div>
               <label>
                 Subject
-                <input type="text" name="subject" placeholder="How can we help?" />
+                <input type="text" name="subject" placeholder="How can we help?" required />
               </label>
               <label>
                 Message
-                <textarea name="message" rows="5" placeholder="Tell us more about your enquiry..."></textarea>
+                <textarea name="message" rows="5" placeholder="Tell us more about your enquiry..." required></textarea>
               </label>
-              <button class="btn red" type="button">Send message</button>
+              <button class="btn red" type="submit">Send message</button>
+              <p class="muted" id="contact-form-note">
+                Submitting opens your email app with your message addressed to us.
+                Your email app must be configured to send it.
+              </p>
             </form>
           </div>
         </div>
@@ -144,7 +157,7 @@
       <div class="wrap">
         <div class="footer-brand">
           <span class="logo"><img class="brand-logo-image" src="images/SD.jpg" alt="SADAQAH Initiative Foundation" /></span>
-          <p class="muted">Inspired by faith. Driven by humanity.</p>
+          <p class="muted">Small Charity. Big Impact.</p>
         </div>
         <div>
           <h4>Explore</h4>
@@ -161,7 +174,10 @@
         </div>
         <div>
           <h4>Contact</h4>
-          <a href="contact.html">Get in touch</a>
+          <a href="mailto:sadaqahinitiativefoundation@gmail.com">Email us</a>
+          <a href="https://wa.me/256704437653">WhatsApp: +256 704 437653</a>
+          <a href="https://wa.me/?text=https%3A%2F%2Fwww.sadaqahinitiative.org%2F" target="_blank" rel="noopener noreferrer">Share via WhatsApp</a>
+          <a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwww.sadaqahinitiative.org%2F" target="_blank" rel="noopener noreferrer">Share on Facebook</a>
         </div>
       </div>
       <div class="wrap footer-bottom">

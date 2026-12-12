@@ -106,8 +106,10 @@ if(giftConfigurator){
   var giftSummaryProgram=document.getElementById('gift-summary-program');
   var giftSummaryDescription=document.getElementById('gift-summary-description');
   var giftSummaryAmount=document.getElementById('gift-summary-amount');
+  var giftSummaryFrequency=document.getElementById('gift-summary-frequency');
   var givingPaymentStep=document.getElementById('giving-payment-step');
   var startMonthlyGift=document.getElementById('start-monthly-gift');
+  var frequencyInputs=giftConfigurator.querySelectorAll('input[name="gift_frequency"]');
 
   var requestedProgram=new URLSearchParams(window.location.search).get('program');
   if(requestedProgram){
@@ -124,8 +126,10 @@ if(giftConfigurator){
   function updateMonthlyGift(){
     var selectedProgram=giftConfigurator.querySelector('input[name="program"]:checked');
     var selectedAmount=giftConfigurator.querySelector('input[name="gift_amount"]:checked');
+    var selectedFrequency=giftConfigurator.querySelector('input[name="gift_frequency"]:checked');
     var amountValue=customGiftAmount.value.trim()|| (selectedAmount&&selectedAmount.value);
     var amount=Number(amountValue);
+    var frequency=selectedFrequency?selectedFrequency.value:'Monthly';
     var program=selectedProgram?selectedProgram.value:'Water Wells';
     var programOption=selectedProgram?selectedProgram.closest('.program-option'):null;
     var description=programOption?programOption.querySelector('small').dataset.description:'';
@@ -136,18 +140,25 @@ if(giftConfigurator){
     giftConfigurator.querySelectorAll('.amount-option').forEach(function(option){
       option.classList.toggle('is-selected',option.querySelector('input').checked);
     });
+    giftConfigurator.querySelectorAll('.frequency-option').forEach(function(option){
+      option.classList.toggle('is-selected',option.querySelector('input').checked);
+    });
 
     if(giftSummaryProgram)giftSummaryProgram.textContent=translate(program);
     if(giftSummaryDescription)giftSummaryDescription.textContent=translate(description);
+    if(giftSummaryFrequency)giftSummaryFrequency.textContent=translate(
+      frequency==='Monthly'?'YOUR MONTHLY GIFT':'YOUR ONE-TIME GIFT'
+    );
     if(giftSummaryAmount){
       giftSummaryAmount.textContent=Number.isFinite(amount)&&amount>0
-        ?new Intl.NumberFormat('en-GB',{style:'currency',currency:'GBP'}).format(amount)+'/month'
+        ?new Intl.NumberFormat('en-GB',{style:'currency',currency:'GBP'}).format(amount)+(frequency==='Monthly'?'/month':'')
         :translate('Enter a valid amount');
     }
 
     document.querySelectorAll('.donation-form').forEach(function(form){
       form.elements.program.value=program;
       form.elements.amount.value=Number.isFinite(amount)&&amount>0?String(amount):'';
+      if(form.elements.frequency)form.elements.frequency.value=frequency;
     });
     return amount;
   }
@@ -159,6 +170,9 @@ if(giftConfigurator){
     input.addEventListener('change',function(){
       customGiftAmount.value='';
       updateMonthlyGift();
+    });
+    frequencyInputs.forEach(function(input){
+      input.addEventListener('change',updateMonthlyGift);
     });
   });
   customGiftAmount.addEventListener('input',function(){
@@ -178,13 +192,13 @@ if(giftConfigurator){
   startMonthlyGift.addEventListener('click',function(){
     var amount=updateMonthlyGift();
     if(!Number.isFinite(amount)||amount<1){
-      setPaymentMessage('Enter a monthly donation amount of at least £1.');
+      setPaymentMessage('Enter a donation amount of at least £1.');
       customGiftAmount.focus();
       return;
     }
     givingPaymentStep.hidden=false;
     startMonthlyGift.setAttribute('aria-expanded','true');
-    setPaymentMessage('Your monthly gift is selected. Recurring payments are not connected yet.');
+    setPaymentMessage('Payment processing is not connected yet. Contact us to arrange your donation.');
     var firstOption=givingPaymentStep.querySelector('.payment-option');
     if(firstOption)firstOption.focus();
   });
@@ -211,11 +225,7 @@ paymentOptions.forEach(function(option){
         var firstInput=panel.querySelector('input:not([type="hidden"]):not([readonly])');
         if(firstInput)firstInput.focus();
       }
-      setPaymentMessage(option.dataset.payment==='Bank'
-        ?'Bank details'
-        :option.dataset.payment==='International transfer'
-          ?'International transfer details'
-          :'Mobile money details');
+      setPaymentMessage('Payment processing is not connected yet. Contact us to arrange your donation.');
     }
   });
 });
@@ -228,11 +238,43 @@ document.querySelectorAll('.donation-form').forEach(function(form){
       return;
     }
     var method=form.dataset.method;
-    setPaymentMessage(method==='Bank'
-      ? 'Monthly bank transfer details are not connected yet. Please contact us to arrange your gift.'
-      : 'Your monthly gift is selected. Mobile money checkout is not connected yet.');
+    var body=[
+      'Name: '+String(form.elements.name.value||'').trim(),
+      'Contact: '+String((form.elements.email&&form.elements.email.value)||(form.elements.phone&&form.elements.phone.value)||'').trim(),
+      'Programme: '+String(form.elements.program.value||'').trim(),
+      'Donation amount: £'+String(amount),
+      'Frequency: '+String(form.elements.frequency.value||'Once'),
+      'Preferred arrangement: '+method
+    ].join('\n');
+    window.location.href='mailto:sadaqahinitiativefoundation@gmail.com?subject='+
+      encodeURIComponent('Request for donation instructions')+'&body='+encodeURIComponent(body);
   });
 });
+document.querySelectorAll('[data-contact-form]').forEach(function(form){
+  form.addEventListener('submit',function(event){
+    event.preventDefault();
+    var formData=new FormData(form);
+    var subject=String(formData.get('subject')||'Website enquiry').trim();
+    var body=[
+      'Name: '+String(formData.get('name')||'').trim(),
+      'Email: '+String(formData.get('email')||'').trim(),
+      '',
+      String(formData.get('message')||'').trim()
+    ].join('\n');
+    window.location.href='mailto:sadaqahinitiativefoundation@gmail.com?subject='+
+      encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
+  });
+});
+var canonicalLink=document.querySelector('link[rel="canonical"]');
+if(canonicalLink){
+  var canonicalUrl=canonicalLink.href;
+  document.querySelectorAll('a[href^="https://wa.me/?text="]').forEach(function(link){
+    link.href='https://wa.me/?text='+encodeURIComponent(document.title+' '+canonicalUrl);
+  });
+  document.querySelectorAll('a[href^="https://www.facebook.com/sharer/sharer.php?u="]').forEach(function(link){
+    link.href='https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(canonicalUrl);
+  });
+}
 var timelineItems=document.querySelectorAll('.timeline-item');
 if(timelineItems.length&&'IntersectionObserver' in window){
   // Reveal each timeline chapter once as it enters the viewport.

@@ -9,6 +9,15 @@
       content="default-src 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; script-src 'self' 'unsafe-inline' https://cdn.gtranslate.net; connect-src https://translate.googleapis.com https://translate-pa.googleapis.com https://translate.google.com https://*.gtranslate.net; frame-src https://translate.google.com https://*.gtranslate.net; img-src 'self' data:; media-src 'self'; base-uri 'none'; form-action 'none'"
     />
     <title>Donate | SADAQAH Initiative Foundation</title>
+    <meta name="description" content="Choose a suggested or custom Sadaqah donation amount and contact Sadaqah Initiative Foundation to arrange your gift." />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Donate | SADAQAH Initiative Foundation" />
+    <meta property="og:description" content="Your Sadaqah can help provide food, clean water, education and opportunities to people in need." />
+    <meta property="og:url" content="https://www.sadaqahinitiative.org/donate.html" />
+    <meta property="og:image" content="https://www.sadaqahinitiative.org/images/SD.jpg" />
+    <meta name="twitter:card" content="summary" />
+    <link rel="canonical" href="https://www.sadaqahinitiative.org/donate.html" />
+    <link rel="icon" href="images/SD.jpg" type="image/jpeg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link
       href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600&family=Inter:wght@400;500;600&display=swap"
@@ -50,10 +59,10 @@
       <section class="story-hero">
         <div class="wrap story-hero-inner">
           <p class="eyebrow">GIVE WITH PURPOSE</p>
-          <h1>Your gift can bring practical support.</h1>
+          <h1>Your Sadaqah Can Change a Life</h1>
           <p class="lead">
-            Choose a programme and monthly amount. Your support helps SADAQAH
-            provide food, water and essential relief to families facing hardship.
+            Whether you give a little or a lot, your contribution can help provide
+            food, clean water, education and opportunities to people in need.
           </p>
         </div>
       </section>
@@ -63,11 +72,10 @@
           <div class="giving-layout">
             <div class="giving-story">
               <div class="giving-story-copy">
-                <p class="eyebrow">MONTHLY GIVING</p>
-                <h2 class="big">Small monthly gifts. Lasting impact.</h2>
+                <p class="eyebrow">GIVE WITH PURPOSE</p>
+                <h2 class="big">Help us make a difference today.</h2>
                 <p class="muted">
-                  Give once a month to help SADAQAH respond to urgent needs
-                  with care and dignity.
+                  Your generosity can turn a basic need into a lasting opportunity.
                 </p>
                 <div class="giving-benefits" aria-label="Giving benefits">
                   <span><i aria-hidden="true">✓</i> Flexible giving</span>
@@ -89,7 +97,14 @@
                 <fieldset class="program-list">
                   <legend>Choose a program</legend>
                   <label class="program-option is-selected">
-                    <input type="radio" name="program" value="Water Wells" checked />
+                    <input type="radio" name="program" value="General Sadaqah" checked />
+                    <span class="program-copy">
+                      <strong>General Sadaqah</strong>
+                      <small data-description="Support the foundation's current community priorities.">Support the foundation's current community priorities.</small>
+                    </span>
+                  </label>
+                  <label class="program-option">
+                    <input type="radio" name="program" value="Water Wells" />
                     <span class="program-copy">
                       <strong>Water Wells</strong>
                       <small data-description="Help communities access clean, reliable water.">Help communities access clean, reliable water.</small>
@@ -124,6 +139,20 @@
                     </span>
                   </label>
                   <label class="program-option">
+                    <input type="radio" name="program" value="Environmental Projects" />
+                    <span class="program-copy">
+                      <strong>Environmental Projects</strong>
+                      <small data-description="Support tree planting and community environmental work.">Support tree planting and community environmental work.</small>
+                    </span>
+                  </label>
+                  <label class="program-option">
+                    <input type="radio" name="program" value="Mosque Construction" />
+                    <span class="program-copy">
+                      <strong>Mosque Construction</strong>
+                      <small data-description="Support the mosque-building project.">Support the mosque-building project.</small>
+                    </span>
+                  </label>
+                  <label class="program-option">
                     <input type="radio" name="program" value="Emergency Relief" />
                     <span class="program-copy">
                       <strong>Emergency Relief</strong>
@@ -133,51 +162,73 @@
                 </fieldset>
 
                 <fieldset class="amount-picker">
-                  <legend>Choose a monthly amount <span>(GBP £)</span></legend>
+                  <legend>Choose a donation amount <span>(GBP £)</span></legend>
                   <div class="amount-options">
-                    <label class="amount-option is-selected">
+                    <label class="amount-option is-selected" aria-label="£2 — Help provide a meal" title="Help provide a meal">
                       <input type="radio" name="gift_amount" value="2" checked />
-                      <span>£2</span>
+                      <span>£2 meal</span>
                     </label>
-                    <label class="amount-option">
+                    <label class="amount-option" aria-label="£5 — Support a Quran" title="Support a Quran">
                       <input type="radio" name="gift_amount" value="5" />
-                      <span>£5</span>
+                      <span>£5 Quran</span>
                     </label>
-                    <label class="amount-option">
+                    <label class="amount-option" aria-label="£35 — Food pack" title="Food pack">
                       <input type="radio" name="gift_amount" value="35" />
-                      <span>£35</span>
+                      <span>£35 food pack</span>
                     </label>
-                    <label class="amount-option">
-                      <input type="radio" name="gift_amount" value="50" />
-                      <span>£50</span>
-                    </label>
-                    <label class="amount-option">
+                    <label class="amount-option" aria-label="£100 — Support a livelihood" title="Support a livelihood">
                       <input type="radio" name="gift_amount" value="100" />
-                      <span>£100</span>
+                      <span>£100 livelihood</span>
+                    </label>
+                    <label class="amount-option" aria-label="£1,000 — Water well" title="Water well">
+                      <input type="radio" name="gift_amount" value="1000" />
+                      <span>£1,000 water well</span>
+                    </label>
+                    <label class="amount-option" aria-label="£1,500 — Build a Mosque" title="Build a Mosque">
+                      <input type="radio" name="gift_amount" value="1500" />
+                      <span>£1,500 mosque</span>
                     </label>
                   </div>
-                  <p class="amount-note">Suggested amounts. Choose what works for you.</p>
+                  <p class="amount-note">
+                    Suggested amounts. These are giving options, not a guarantee of
+                    exact project costs. Choose what works for you.
+                  </p>
                   <label class="custom-amount">
                     Or enter another amount
                     <input type="number" id="custom-gift-amount" min="1" step="0.01" inputmode="decimal" placeholder="Other amount in GBP (£)" />
                   </label>
                 </fieldset>
 
+                <fieldset class="amount-picker">
+                  <legend>How often would you like to give?</legend>
+                  <div class="amount-options">
+                    <label class="amount-option frequency-option is-selected">
+                      <input type="radio" name="gift_frequency" value="Once" checked />
+                      <span>One time</span>
+                    </label>
+                    <label class="amount-option frequency-option">
+                      <input type="radio" name="gift_frequency" value="Monthly" />
+                      <span>Monthly</span>
+                    </label>
+                  </div>
+                </fieldset>
+
                 <div class="gift-summary" aria-live="polite">
                   <div>
-                    <span class="summary-label">YOUR MONTHLY GIFT</span>
-                    <strong id="gift-summary-program">Water Wells</strong>
+                    <span class="summary-label" id="gift-summary-frequency">YOUR ONE-TIME GIFT</span>
+                    <strong id="gift-summary-program">General Sadaqah</strong>
                     <small id="gift-summary-description">Help communities access clean, reliable water.</small>
                   </div>
-                  <strong class="summary-amount" id="gift-summary-amount">£2/month</strong>
+                  <strong class="summary-amount" id="gift-summary-amount">£2</strong>
                 </div>
 
                 <button class="btn gift-start" id="start-monthly-gift" type="button" aria-expanded="false" aria-controls="giving-payment-step">
-                  Continue to payment details <span aria-hidden="true">→</span>
+                  See ways to arrange your gift <span aria-hidden="true">→</span>
                 </button>
 
                 <div class="giving-payment-step" id="giving-payment-step" hidden>
-                  <b>Choose a payment method</b>
+                  <b>Payment processing is not connected yet.</b>
+                  <p>Do not enter payment details here. Contact us to arrange your gift.</p>
                   <div class="payment-options" role="group" aria-label="Payment method">
                     <button class="payment-option" type="button" aria-expanded="false" aria-controls="mobile-money-panel" data-payment="Mobile money">
                       <span class="payment-icon" aria-hidden="true">
@@ -212,7 +263,7 @@
                   <div class="payment-panel" id="mobile-money-panel" hidden>
                     <form class="donation-form" data-method="Mobile money">
                       <input type="hidden" name="program" value="Water Wells" />
-                      <input type="hidden" name="frequency" value="Monthly" />
+                      <input type="hidden" name="frequency" value="Once" />
                       <label>
                         Full name
                         <input type="text" name="name" autocomplete="name" placeholder="Your name" required />
@@ -222,32 +273,32 @@
                         <input type="tel" name="phone" autocomplete="tel" placeholder="+254..." required />
                       </label>
                       <label>
-                        Monthly donation amount (£)
+                        Donation amount (£)
                         <input type="number" name="amount" min="1" step="0.01" readonly required />
                       </label>
                       <label class="consent-label">
                         <input type="checkbox" name="data_consent" value="yes" required />
-                        <span>I consent to SADAQAH using and sharing my personal data to process this donation.</span>
+                        <span>I agree to include these contact details in an email requesting donation instructions.</span>
                       </label>
-                      <button class="btn red" type="submit">Continue with mobile money</button>
+                      <button class="btn red" type="submit">Request instructions by email</button>
                     </form>
                   </div>
 
                   <div class="payment-panel" id="international-transfer-panel" hidden>
                     <div class="transfer-options" aria-label="International money transfer providers">
-                      <p>Choose a provider to continue. You will need the recipient details to complete your transfer.</p>
+                      <p>These links open provider websites; they do not process a donation to SADAQAH. Contact us first to confirm recipient details.</p>
                       <div class="transfer-provider-grid">
                         <div>
                           <img src="money gram.jpg" alt="MoneyGram" />
-                          <a class="btn red transfer-provider-button" href="https://www.moneygram.com/" target="_blank" rel="noopener noreferrer">Pay with MoneyGram</a>
+                          <a class="btn red transfer-provider-button" href="https://www.moneygram.com/" target="_blank" rel="noopener noreferrer">Visit MoneyGram</a>
                         </div>
                         <div>
                           <img src="ria.jpg" alt="Ria Money Transfer" />
-                          <a class="btn red transfer-provider-button" href="https://www.riamoneytransfer.com/" target="_blank" rel="noopener noreferrer">Pay with Ria</a>
+                          <a class="btn red transfer-provider-button" href="https://www.riamoneytransfer.com/" target="_blank" rel="noopener noreferrer">Visit Ria</a>
                         </div>
                         <div>
                           <img src="union.jpg" alt="Western Union" />
-                          <a class="btn red transfer-provider-button" href="https://www.westernunion.com/" target="_blank" rel="noopener noreferrer">Pay with Western Union</a>
+                          <a class="btn red transfer-provider-button" href="https://www.westernunion.com/" target="_blank" rel="noopener noreferrer">Visit Western Union</a>
                         </div>
                       </div>
                     </div>
@@ -256,7 +307,7 @@
                   <div class="payment-panel" id="bank-panel" hidden>
                     <form class="donation-form" data-method="Bank">
                       <input type="hidden" name="program" value="Water Wells" />
-                      <input type="hidden" name="frequency" value="Monthly" />
+                      <input type="hidden" name="frequency" value="Once" />
                       <label>
                         Full name
                         <input type="text" name="name" autocomplete="name" placeholder="Your name" required />
@@ -266,19 +317,20 @@
                         <input type="email" name="email" autocomplete="email" placeholder="you@example.com" required />
                       </label>
                       <label>
-                        Monthly donation amount (£)
+                        Donation amount (£)
                         <input type="number" name="amount" min="1" step="0.01" readonly required />
                       </label>
                       <label class="consent-label">
                         <input type="checkbox" name="data_consent" value="yes" required />
-                        <span>I consent to SADAQAH using and sharing my personal data to process this donation.</span>
+                        <span>I agree to include these contact details in an email requesting donation instructions.</span>
                       </label>
-                      <button class="btn red" type="submit">Request bank details</button>
+                      <button class="btn red" type="submit">Request instructions by email</button>
                     </form>
                   </div>
                   <p class="note" id="payment-msg" role="status" aria-live="polite">
-                    Your monthly gift selection is ready. Recurring payments are not connected yet.
+                    Payment processing is not connected yet. Contact us to arrange your donation.
                   </p>
+                  <p><a href="https://wa.me/256704437653">WhatsApp +256 704 437653</a> | <a href="mailto:sadaqahinitiativefoundation@gmail.com">Email us</a></p>
                 </div>
               </div>
             </div>
@@ -290,13 +342,16 @@
         <div class="wrap two">
           <div>
             <p class="eyebrow">IMPORTANT</p>
-            <h2 class="big">Payment setup is still in progress.</h2>
+            <h2 class="big">Payment processing is not connected yet.</h2>
             <p class="muted">
-              The donation amounts and payment choices are displayed here, but
-              recurring payments are not connected yet. Please contact us if
-              you would like to arrange a donation.
+              Do not enter payment details on this page. Contact us to arrange
+              your gift; we will share confirmed payment instructions directly.
             </p>
-            <a class="tl" href="contact.html">Contact SADAQAH</a>
+            <p class="muted">
+              <a href="https://wa.me/256704437653">WhatsApp +256 704 437653</a>
+              &nbsp;|&nbsp;
+              <a href="mailto:sadaqahinitiativefoundation@gmail.com">Email Sadaqah Initiative Foundation</a>
+            </p>
           </div>
         </div>
       </section>
@@ -306,7 +361,7 @@
       <div class="wrap">
         <div class="footer-brand">
           <span class="logo"><img class="brand-logo-image" src="images/SD.jpg" alt="SADAQAH Initiative Foundation" /></span>
-          <p class="muted">Inspired by faith. Driven by humanity.</p>
+          <p class="muted">Small Charity. Big Impact.</p>
         </div>
         <div>
           <h4>Explore</h4>
@@ -323,7 +378,10 @@
         </div>
         <div>
           <h4>Contact</h4>
-          <a href="contact.html">Get in touch</a>
+          <a href="mailto:sadaqahinitiativefoundation@gmail.com">Email us</a>
+          <a href="https://wa.me/256704437653">WhatsApp: +256 704 437653</a>
+          <a href="https://wa.me/?text=https%3A%2F%2Fwww.sadaqahinitiative.org%2F" target="_blank" rel="noopener noreferrer">Share via WhatsApp</a>
+          <a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwww.sadaqahinitiative.org%2F" target="_blank" rel="noopener noreferrer">Share on Facebook</a>
         </div>
       </div>
       <div class="wrap footer-bottom">

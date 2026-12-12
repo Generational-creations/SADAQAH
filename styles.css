@@ -404,6 +404,7 @@ header.is-scrolled .nav .logo small {
       rgba(7, 40, 26, 0.08)
     );
 }
+
 .hero-card {
   position: absolute;
   right: max(24px, calc((100vw - 1180px) / 2 + 24px));
