@@ -2036,3 +2036,58 @@ footer.dark h4 {
     width: fit-content;
   }
 }
+
+@media (max-width: 760px) {
+  .wrap {
+    padding-right: 20px;
+    padding-left: 20px;
+  }
+  section {
+    padding: 56px 0;
+  }
+  .story-hero {
+    padding: 0;
+  }
+  .story-hero-inner {
+    padding-top: 88px;
+    padding-bottom: 36px;
+  }
+  .story-hero h1 {
+    font-size: clamp(2.35rem, 9.5vw, 3.2rem);
+    text-wrap: balance;
+  }
+  .story-hero .lead {
+    font-size: 0.98rem;
+    line-height: 1.55;
+  }
+  .story-intro {
+    margin-bottom: 36px;
+  }
+  .projects-grid {
+    gap: 16px;
+  }
+  .projects-grid .card {
+    min-height: 0;
+  }
+  .contact-hero {
+    padding: 48px 0 40px;
+  }
+  .contact-hero-inner {
+    gap: 20px;
+  }
+  .support-widget {
+    right: max(14px, env(safe-area-inset-right));
+    bottom: max(14px, env(safe-area-inset-bottom));
+  }
+  .support-toggle {
+    width: 48px;
+    height: 48px;
+    min-height: 48px;
+    justify-content: center;
+    padding: 0;
+    border-radius: 50%;
+  }
+  .support-toggle span {
+    font-size: 0;
+  }
+}
