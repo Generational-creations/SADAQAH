@@ -498,16 +498,16 @@ header.is-scrolled .nav .brand-logo-standard {
     justify-content: center;
     gap: 5px;
     padding: 0;
-    border: 1px solid #d9d6cc;
+    border: 0;
     border-radius: 4px;
-    background: #fff;
-    color: #17231d;
+    background: transparent;
+    color: #fff;
     cursor: pointer;
   }
   .menu-toggle span {
     display: block;
-    width: 17px;
-    height: 2px;
+    width: 22px;
+    height: 3px;
     background: currentColor;
   }
   .hero-wrap {
