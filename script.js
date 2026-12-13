@@ -8,6 +8,17 @@ function updateHeader(){
 }
 window.addEventListener('scroll',updateHeader,{passive:true});
 updateHeader();
+var backToTop=document.querySelector('.back-to-top');
+function updateBackToTop(){
+  if(backToTop)backToTop.hidden=window.scrollY<300;
+}
+if(backToTop){
+  backToTop.addEventListener('click',function(){
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+  window.addEventListener('scroll',updateBackToTop,{passive:true});
+  updateBackToTop();
+}
 var supportToggle=document.querySelector('.support-toggle');
 var supportOptions=document.getElementById('support-options');
 function setSupportOpen(open){

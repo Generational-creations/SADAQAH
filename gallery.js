@@ -37,6 +37,18 @@
   window.addEventListener("scroll", updateHeader, { passive: true });
   updateHeader();
 
+  var backToTop = document.querySelector(".back-to-top");
+  if (backToTop) {
+    function updateBackToTop() {
+      backToTop.hidden = window.scrollY < 300;
+    }
+    backToTop.addEventListener("click", function () {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+    window.addEventListener("scroll", updateBackToTop, { passive: true });
+    updateBackToTop();
+  }
+
   fieldImages.forEach(function (name, index) {
     var image = document.createElement("div");
     image.className = "ph gallery-slide";

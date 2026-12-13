@@ -31,7 +31,10 @@
         <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
           <span></span><span></span><span></span>
         </button>
-        <a class="logo" href="index.html#home"><img class="brand-logo-image" src="images/SD.jpg" alt="SADAQAH Initiative Foundation" /></a>
+        <a class="logo" href="index.html#home">
+          <img class="brand-logo-image brand-logo-cutout" src="images/SD-cutout.png" alt="SADAQAH Initiative Foundation" />
+          <img class="brand-logo-image brand-logo-standard" src="images/SD.jpg" alt="" aria-hidden="true" />
+        </a>
         <nav id="primary-nav" class="links" aria-label="Main">
           <a href="story.html" aria-current="page">OUR STORY</a>
           <a href="projects.html">PROJECTS</a>
@@ -188,7 +191,7 @@
     <footer class="dark">
       <div class="wrap">
         <div class="footer-brand">
-          <span class="logo"><img class="brand-logo-image" src="images/SD.jpg" alt="SADAQAH Initiative Foundation" /></span>
+          <span class="logo"><img class="brand-logo-image" src="images/SD-cutout.png" alt="SADAQAH Initiative Foundation" /></span>
           <p class="muted">Small Charity. Big Impact.</p>
         </div>
         <div>
@@ -214,9 +217,18 @@
       </div>
       <div class="wrap footer-bottom">
         <p>&copy; 2026 SADAQAH Initiative Foundation. All rights reserved.</p>
-        <p>Designed by <strong>Generational Creations</strong></p>
+        <p class="footer-credit">
+          <span>Designed by</span>
+          <img src="images/gen-w-cutout.png" alt="Generational Creations" />
+        </p>
       </div>
     </footer>
+
+    <button class="back-to-top" type="button" aria-label="Back to top" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="m5 15 7-7 7 7"></path>
+      </svg>
+    </button>
 
     <div class="support-widget">
       <div class="support-options" id="support-options" aria-label="Contact SADAQAH support" hidden>
