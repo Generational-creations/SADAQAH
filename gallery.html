@@ -12,6 +12,15 @@
       content="default-src 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; script-src 'self' https://cdn.gtranslate.net; connect-src https://translate.googleapis.com https://translate-pa.googleapis.com https://translate.google.com https://*.gtranslate.net; frame-src https://translate.google.com https://*.gtranslate.net; img-src 'self' data:; base-uri 'none'; form-action 'none'"
     />
     <title>Gallery | SADAQAH Initiative Foundation</title>
+    <meta name="description" content="View community photographs and videos from Sadaqah Initiative Foundation projects." />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Gallery | SADAQAH Initiative Foundation" />
+    <meta property="og:description" content="Photos and videos from community support and humanitarian projects." />
+    <meta property="og:url" content="https://www.sadaqahinitiative.org/gallery.html" />
+    <meta property="og:image" content="https://www.sadaqahinitiative.org/images/SD.jpg" />
+    <meta name="twitter:card" content="summary" />
+    <link rel="canonical" href="https://www.sadaqahinitiative.org/gallery.html" />
+    <link rel="icon" href="images/SD.jpg" type="image/jpeg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link
       href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600&family=Inter:wght@400;500;600&display=swap"
@@ -31,9 +40,7 @@
         >
           <span></span><span></span><span></span>
         </button>
-        <a class="logo" href="index.html#home"
-          >SADAQAH<small>INITIATIVE FOUNDATION</small></a
-        >
+        <a class="logo" href="index.html#home"><img class="brand-logo-image" src="images/SD.jpg" alt="SADAQAH Initiative Foundation" /></a>
         <nav id="primary-nav" class="links" aria-label="Main">
           <a href="story.html">OUR STORY</a>
           <a href="projects.html">PROJECTS</a>
@@ -67,11 +74,50 @@
       </div>
       <div class="wrap gallery-section">
         <p class="eyebrow">FROM THE FIELD</p>
-        <div id="field-gallery" class="grid" aria-live="polite"></div>
+        <div class="gallery-carousel" data-gallery-carousel>
+          <div class="gallery-carousel-controls" role="group" aria-label="Field photo controls">
+            <button class="gallery-scroll-button" type="button" data-gallery-prev aria-label="Previous photos">
+              <span aria-hidden="true">←</span>
+            </button>
+            <button class="gallery-autoplay-toggle" type="button" data-gallery-toggle aria-pressed="false">
+              Pause auto-scroll
+            </button>
+            <button class="gallery-scroll-button" type="button" data-gallery-next aria-label="Next photos">
+              <span aria-hidden="true">→</span>
+            </button>
+          </div>
+          <div
+            id="field-gallery"
+            class="gallery-carousel-track"
+            role="region"
+            aria-roledescription="carousel"
+            aria-label="Photos from the field"
+            tabindex="0"
+          ></div>
+        </div>
       </div>
       <div class="wrap campaigns-section">
         <p class="eyebrow">CAMPAIGNS</p>
-        <div class="posters">
+        <div class="gallery-carousel" data-gallery-carousel>
+          <div class="gallery-carousel-controls" role="group" aria-label="Campaign poster controls">
+            <button class="gallery-scroll-button" type="button" data-gallery-prev aria-label="Previous campaign posters">
+              <span aria-hidden="true">←</span>
+            </button>
+            <button class="gallery-autoplay-toggle" type="button" data-gallery-toggle aria-pressed="false">
+              Pause auto-scroll
+            </button>
+            <button class="gallery-scroll-button" type="button" data-gallery-next aria-label="Next campaign posters">
+              <span aria-hidden="true">→</span>
+            </button>
+          </div>
+          <div
+            id="campaign-gallery"
+            class="posters gallery-carousel-track"
+            role="region"
+            aria-roledescription="carousel"
+            aria-label="Campaign posters"
+            tabindex="0"
+          >
           <figure class="campaign-poster">
             <img
               src="images/posters/IMG-20261114-WA0167.jpg"
@@ -241,15 +287,15 @@
             />
           </figure>
         </div>
+        </div>
       </div>
     </main>
 
     <footer class="dark">
       <div class="wrap">
         <div class="footer-brand">
-          <img class="footer-logo" src="images/sadaqah-logo-placeholder.svg" alt="SADAQAH logo" />
-          <span class="logo">SADAQAH<small>INITIATIVE FOUNDATION</small></span>
-          <p class="muted">Inspired by faith. Driven by humanity.</p>
+          <span class="logo"><img class="brand-logo-image" src="images/SD.jpg" alt="SADAQAH Initiative Foundation" /></span>
+          <p class="muted">Small Charity. Big Impact.</p>
         </div>
         <div>
           <h4>Explore</h4>
@@ -266,7 +312,10 @@
         </div>
         <div>
           <h4>Contact</h4>
-          <a href="contact.html">Get in touch</a>
+          <a href="mailto:sadaqahinitiativefoundation@gmail.com">Email us</a>
+          <a href="https://wa.me/256704437653">WhatsApp: +256 704 437653</a>
+          <a href="https://wa.me/?text=https%3A%2F%2Fwww.sadaqahinitiative.org%2F" target="_blank" rel="noopener noreferrer">Share via WhatsApp</a>
+          <a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwww.sadaqahinitiative.org%2F" target="_blank" rel="noopener noreferrer">Share on Facebook</a>
         </div>
       </div>
       <div class="wrap footer-bottom">
@@ -279,7 +328,7 @@
       <div class="support-options" id="support-options" aria-label="Contact SADAQAH support" hidden>
         <a
           class="support-option"
-          href="https://wa.me/254704437653?text=Hello%20SADAQAH%20Support%20Team%2C%0A%0AI%20need%20assistance.%20Could%20you%20please%20help%20me%3F"
+          href="https://wa.me/256704437653?text=Hello%20SADAQAH%20Support%20Team%2C%0A%0AI%20need%20assistance.%20Could%20you%20please%20help%20me%3F"
           target="_blank"
           rel="noopener noreferrer"
         >
