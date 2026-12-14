@@ -1391,6 +1391,12 @@ section {
 .gift-start:hover {
   background: #dc5817;
 }
+.gift-form-feedback {
+  margin: 8px 0 0;
+  color: #a52e24;
+  font-size: 0.72rem;
+  font-weight: 600;
+}
 .giving-payment-step {
   margin-top: 15px;
   padding-top: 13px;

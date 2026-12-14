@@ -119,6 +119,7 @@ if(giftConfigurator){
   var giftSummaryFrequency=document.getElementById('gift-summary-frequency');
   var givingPaymentStep=document.getElementById('giving-payment-step');
   var startMonthlyGift=document.getElementById('start-monthly-gift');
+  var giftFormFeedback=document.getElementById('gift-form-feedback');
   var programAmountPicker=document.getElementById('program-amount-picker');
   var programAmountOptions=document.getElementById('program-amount-options');
   var frequencyPicker=giftConfigurator.querySelector('#gift-frequency-picker');
@@ -192,6 +193,10 @@ if(giftConfigurator){
   }
 
   function updateMonthlyGift(){
+    if(giftFormFeedback){
+      giftFormFeedback.textContent='';
+      giftFormFeedback.hidden=true;
+    }
     var allocations=getProgramAllocations();
     var selectedFrequency=giftConfigurator.querySelector('input[name="gift_frequency"]:checked');
     var amountsValid=allocations.length>0&&allocations.every(function(allocation){
@@ -296,14 +301,17 @@ if(giftConfigurator){
     var amount=updateMonthlyGift();
     var allocations=getProgramAllocations();
     if(!allocations.length){
-      setPaymentMessage('Select at least one program.');
+      giftFormFeedback.textContent='Select at least one program before continuing.';
+      giftFormFeedback.hidden=false;
+      giftFormFeedback.focus();
       return;
     }
     var invalidAllocation=allocations.find(function(allocation){
       return !Number.isFinite(allocation.amount)||allocation.amount<1;
     });
     if(invalidAllocation){
-      setPaymentMessage('Enter an amount of at least £1 for each selected program.');
+      giftFormFeedback.textContent='Enter an amount of at least £1 for each selected program.';
+      giftFormFeedback.hidden=false;
       var invalidAmountInput=Array.from(programAmountOptions.querySelectorAll('input[name="program_amount"]')).find(function(input){
         return input.getAttribute('aria-label')==='Amount for '+invalidAllocation.program+' (£)';
       });
@@ -311,9 +319,12 @@ if(giftConfigurator){
       return;
     }
     if(!Number.isFinite(amount)||amount<1){
-      setPaymentMessage('Enter a valid donation amount.');
+      giftFormFeedback.textContent='Enter a valid donation amount.';
+      giftFormFeedback.hidden=false;
+      giftFormFeedback.focus();
       return;
     }
+    giftFormFeedback.hidden=true;
     givingPaymentStep.hidden=false;
     startMonthlyGift.setAttribute('aria-expanded','true');
     setPaymentMessage('Payment processing is not connected yet. Contact us to arrange your donation.');
