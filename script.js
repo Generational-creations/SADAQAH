@@ -120,6 +120,7 @@ if(giftConfigurator){
   var giftSummaryFrequency=document.getElementById('gift-summary-frequency');
   var givingPaymentStep=document.getElementById('giving-payment-step');
   var startMonthlyGift=document.getElementById('start-monthly-gift');
+  var amountPicker=giftConfigurator.querySelector('.amount-picker');
   var frequencyInputs=giftConfigurator.querySelectorAll('input[name="gift_frequency"]');
 
   var requestedProgram=new URLSearchParams(window.location.search).get('program');
@@ -176,6 +177,17 @@ if(giftConfigurator){
 
   giftConfigurator.querySelectorAll('input[name="program"]').forEach(function(input){
     input.addEventListener('change',updateMonthlyGift);
+  });
+  giftConfigurator.querySelectorAll('.program-select-button').forEach(function(button){
+    button.addEventListener('click',function(){
+      var selectedInput=Array.from(giftConfigurator.querySelectorAll('input[name="program"]')).find(function(input){
+        return input.value===button.dataset.program;
+      });
+      if(selectedInput){
+        selectedInput.click();
+        if(amountPicker)amountPicker.scrollIntoView({behavior:'smooth',block:'start'});
+      }
+    });
   });
   giftConfigurator.querySelectorAll('input[name="gift_amount"]').forEach(function(input){
     input.addEventListener('change',function(){

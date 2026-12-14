@@ -1222,6 +1222,12 @@ section {
   border-color: #80dce5;
   background: #edfbfc;
 }
+.program-select-button {
+  justify-self: start;
+  margin: -2px 0 4px 26px;
+  padding: 8px 12px;
+  font-size: 0.65rem;
+}
 .program-option input,
 .amount-option input {
   width: 16px;
