@@ -120,7 +120,7 @@ if(giftConfigurator){
   var giftSummaryFrequency=document.getElementById('gift-summary-frequency');
   var givingPaymentStep=document.getElementById('giving-payment-step');
   var startMonthlyGift=document.getElementById('start-monthly-gift');
-  var amountPicker=giftConfigurator.querySelector('.amount-picker');
+  var frequencyPicker=giftConfigurator.querySelector('#gift-frequency-picker');
   var frequencyInputs=giftConfigurator.querySelectorAll('input[name="gift_frequency"]');
 
   var requestedProgram=new URLSearchParams(window.location.search).get('program');
@@ -185,7 +185,17 @@ if(giftConfigurator){
       });
       if(selectedInput){
         selectedInput.click();
-        if(amountPicker)amountPicker.scrollIntoView({behavior:'smooth',block:'start'});
+        if(button.dataset.amount){
+          var selectedAmount=Array.from(giftConfigurator.querySelectorAll('input[name="gift_amount"]')).find(function(input){
+            return input.value===button.dataset.amount;
+          });
+          if(selectedAmount)selectedAmount.click();
+        }
+        if(frequencyPicker){
+          button.insertAdjacentElement('afterend',frequencyPicker);
+          frequencyPicker.hidden=false;
+          frequencyPicker.scrollIntoView({behavior:'smooth',block:'center'});
+        }
       }
     });
   });
@@ -194,8 +204,11 @@ if(giftConfigurator){
       customGiftAmount.value='';
       updateMonthlyGift();
     });
-    frequencyInputs.forEach(function(input){
-      input.addEventListener('change',updateMonthlyGift);
+  });
+  frequencyInputs.forEach(function(input){
+    input.addEventListener('change',function(){
+      updateMonthlyGift();
+      if(frequencyPicker)frequencyPicker.hidden=true;
     });
   });
   customGiftAmount.addEventListener('input',function(){
