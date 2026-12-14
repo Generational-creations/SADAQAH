@@ -113,15 +113,21 @@ function setPaymentMessage(text){
 }
 var giftConfigurator=document.getElementById('monthly-gift-form');
 if(giftConfigurator){
-  var customGiftAmount=document.getElementById('custom-gift-amount');
   var giftSummaryProgram=document.getElementById('gift-summary-program');
   var giftSummaryDescription=document.getElementById('gift-summary-description');
   var giftSummaryAmount=document.getElementById('gift-summary-amount');
   var giftSummaryFrequency=document.getElementById('gift-summary-frequency');
   var givingPaymentStep=document.getElementById('giving-payment-step');
   var startMonthlyGift=document.getElementById('start-monthly-gift');
+  var programAmountPicker=document.getElementById('program-amount-picker');
+  var programAmountOptions=document.getElementById('program-amount-options');
   var frequencyPicker=giftConfigurator.querySelector('#gift-frequency-picker');
   var frequencyInputs=giftConfigurator.querySelectorAll('input[name="gift_frequency"]');
+  var programAmounts={};
+
+  giftConfigurator.querySelectorAll('.program-select-button').forEach(function(button){
+    programAmounts[button.dataset.program]=button.dataset.amount||'2';
+  });
 
   var requestedProgram=new URLSearchParams(window.location.search).get('program');
   if(requestedProgram){
@@ -135,74 +141,131 @@ if(giftConfigurator){
     }
   }
 
+  function getProgramAllocations(){
+    return Array.from(giftConfigurator.querySelectorAll('input[name="program"]:checked')).map(function(input){
+      return {
+        program:input.value,
+        amount:Number(programAmounts[input.value])
+      };
+    });
+  }
+
+  function updateProgramButtons(){
+    giftConfigurator.querySelectorAll('.program-select-button').forEach(function(button){
+      var selectedInput=Array.from(giftConfigurator.querySelectorAll('input[name="program"]')).find(function(input){
+        return input.value===button.dataset.program;
+      });
+      var isSelected=!!(selectedInput&&selectedInput.checked);
+      button.textContent=(isSelected?'Remove ':'Choose ')+button.dataset.program;
+      button.setAttribute('aria-pressed',String(isSelected));
+    });
+  }
+
+  function updateProgramAmounts(){
+    var selectedInputs=Array.from(giftConfigurator.querySelectorAll('input[name="program"]:checked'));
+    programAmountOptions.textContent='';
+    programAmountPicker.hidden=selectedInputs.length===0;
+
+    selectedInputs.forEach(function(programInput){
+      var label=document.createElement('label');
+      label.className='program-amount-option';
+      var amountLabel=document.createElement('span');
+      amountLabel.textContent='Amount for '+programInput.value+' (£)';
+
+      var amountInput=document.createElement('input');
+      amountInput.type='number';
+      amountInput.name='program_amount';
+      amountInput.min='1';
+      amountInput.step='0.01';
+      amountInput.inputMode='decimal';
+      amountInput.value=programAmounts[programInput.value]||'2';
+      amountInput.setAttribute('aria-label',amountLabel.textContent);
+      amountInput.addEventListener('input',function(){
+        programAmounts[programInput.value]=amountInput.value;
+        updateMonthlyGift();
+      });
+
+      label.appendChild(amountLabel);
+      label.appendChild(amountInput);
+      programAmountOptions.appendChild(label);
+    });
+  }
+
   function updateMonthlyGift(){
-    var selectedProgram=giftConfigurator.querySelector('input[name="program"]:checked');
-    var selectedAmount=giftConfigurator.querySelector('input[name="gift_amount"]:checked');
+    var allocations=getProgramAllocations();
     var selectedFrequency=giftConfigurator.querySelector('input[name="gift_frequency"]:checked');
-    var amountValue=customGiftAmount.value.trim()|| (selectedAmount&&selectedAmount.value);
-    var amount=Number(amountValue);
+    var amountsValid=allocations.length>0&&allocations.every(function(allocation){
+      return Number.isFinite(allocation.amount)&&allocation.amount>=1;
+    });
+    var amount=amountsValid?allocations.reduce(function(total,allocation){
+      return total+allocation.amount;
+    },0):NaN;
     var frequency=selectedFrequency?selectedFrequency.value:'Monthly';
-    var program=selectedProgram?selectedProgram.value:'Water Wells';
-    var programOption=selectedProgram?selectedProgram.closest('.program-option'):null;
-    var description=programOption?programOption.querySelector('small').dataset.description:'';
+    var program=allocations.map(function(allocation){
+      return allocation.program;
+    }).join(', ');
+    var formatter=new Intl.NumberFormat('en-GB',{style:'currency',currency:'GBP'});
+    var programDetails=allocations.map(function(allocation){
+      var allocationAmount=Number.isFinite(allocation.amount)&&allocation.amount>=1
+        ?formatter.format(allocation.amount)
+        :'amount required';
+      return allocation.program+': '+allocationAmount;
+    }).join('; ');
 
     giftConfigurator.querySelectorAll('.program-option').forEach(function(option){
-      option.classList.toggle('is-selected',option.querySelector('input').checked);
-    });
-    giftConfigurator.querySelectorAll('.amount-option').forEach(function(option){
       option.classList.toggle('is-selected',option.querySelector('input').checked);
     });
     giftConfigurator.querySelectorAll('.frequency-option').forEach(function(option){
       option.classList.toggle('is-selected',option.querySelector('input').checked);
     });
 
-    if(giftSummaryProgram)giftSummaryProgram.textContent=translate(program);
-    if(giftSummaryDescription)giftSummaryDescription.textContent=translate(description);
+    if(giftSummaryProgram)giftSummaryProgram.textContent=program?translate(program):translate('Select one or more programs');
+    if(giftSummaryDescription)giftSummaryDescription.textContent=programDetails;
     if(giftSummaryFrequency)giftSummaryFrequency.textContent=translate(
       frequency==='Monthly'?'YOUR MONTHLY GIFT':'YOUR ONE-TIME GIFT'
     );
     if(giftSummaryAmount){
-      giftSummaryAmount.textContent=Number.isFinite(amount)&&amount>0
-        ?new Intl.NumberFormat('en-GB',{style:'currency',currency:'GBP'}).format(amount)+(frequency==='Monthly'?'/month':'')
-        :translate('Enter a valid amount');
+      giftSummaryAmount.textContent=Number.isFinite(amount)
+        ?formatter.format(amount)+(frequency==='Monthly'?'/month':'')
+        :translate(allocations.length?'Enter valid amounts':'Select a program');
     }
 
     document.querySelectorAll('.donation-form').forEach(function(form){
-      form.elements.program.value=program;
-      form.elements.amount.value=Number.isFinite(amount)&&amount>0?String(amount):'';
+      form.elements.program.value=programDetails;
+      form.elements.amount.value=Number.isFinite(amount)?String(amount):'';
       if(form.elements.frequency)form.elements.frequency.value=frequency;
     });
     return amount;
   }
 
   giftConfigurator.querySelectorAll('input[name="program"]').forEach(function(input){
-    input.addEventListener('change',updateMonthlyGift);
+    input.addEventListener('change',function(){
+      updateProgramButtons();
+      updateProgramAmounts();
+      updateMonthlyGift();
+
+      var selectedInputs=Array.from(giftConfigurator.querySelectorAll('input[name="program"]:checked'));
+      if(!frequencyPicker)return;
+      if(!selectedInputs.length){
+        frequencyPicker.hidden=true;
+        return;
+      }
+
+      var targetInput=input.checked?input:selectedInputs[0];
+      var targetButton=targetInput.closest('.program-option').nextElementSibling;
+      if(targetButton&&targetButton.classList.contains('program-select-button')){
+        targetButton.insertAdjacentElement('afterend',frequencyPicker);
+        frequencyPicker.hidden=false;
+        frequencyPicker.scrollIntoView({behavior:'smooth',block:'center'});
+      }
+    });
   });
   giftConfigurator.querySelectorAll('.program-select-button').forEach(function(button){
     button.addEventListener('click',function(){
       var selectedInput=Array.from(giftConfigurator.querySelectorAll('input[name="program"]')).find(function(input){
         return input.value===button.dataset.program;
       });
-      if(selectedInput){
-        selectedInput.click();
-        if(button.dataset.amount){
-          var selectedAmount=Array.from(giftConfigurator.querySelectorAll('input[name="gift_amount"]')).find(function(input){
-            return input.value===button.dataset.amount;
-          });
-          if(selectedAmount)selectedAmount.click();
-        }
-        if(frequencyPicker){
-          button.insertAdjacentElement('afterend',frequencyPicker);
-          frequencyPicker.hidden=false;
-          frequencyPicker.scrollIntoView({behavior:'smooth',block:'center'});
-        }
-      }
-    });
-  });
-  giftConfigurator.querySelectorAll('input[name="gift_amount"]').forEach(function(input){
-    input.addEventListener('change',function(){
-      customGiftAmount.value='';
-      updateMonthlyGift();
+      if(selectedInput)selectedInput.click();
     });
   });
   frequencyInputs.forEach(function(input){
@@ -211,13 +274,17 @@ if(giftConfigurator){
       if(frequencyPicker)frequencyPicker.hidden=true;
     });
   });
-  customGiftAmount.addEventListener('input',function(){
-    giftConfigurator.querySelectorAll('input[name="gift_amount"]').forEach(function(input){
-      input.checked=false;
-    });
-    updateMonthlyGift();
-  });
 
+  updateProgramButtons();
+  updateProgramAmounts();
+  var initiallySelectedProgram=giftConfigurator.querySelector('input[name="program"]:checked');
+  if(initiallySelectedProgram&&frequencyPicker){
+    var initialProgramButton=initiallySelectedProgram.closest('.program-option').nextElementSibling;
+    if(initialProgramButton&&initialProgramButton.classList.contains('program-select-button')){
+      initialProgramButton.insertAdjacentElement('afterend',frequencyPicker);
+      frequencyPicker.hidden=false;
+    }
+  }
   updateMonthlyGift();
   if(window.location.hash === '#monthly-gift-form'){
     window.requestAnimationFrame(function(){
@@ -227,9 +294,24 @@ if(giftConfigurator){
   document.addEventListener('sadaqah:languagechange',updateMonthlyGift);
   startMonthlyGift.addEventListener('click',function(){
     var amount=updateMonthlyGift();
+    var allocations=getProgramAllocations();
+    if(!allocations.length){
+      setPaymentMessage('Select at least one program.');
+      return;
+    }
+    var invalidAllocation=allocations.find(function(allocation){
+      return !Number.isFinite(allocation.amount)||allocation.amount<1;
+    });
+    if(invalidAllocation){
+      setPaymentMessage('Enter an amount of at least £1 for each selected program.');
+      var invalidAmountInput=Array.from(programAmountOptions.querySelectorAll('input[name="program_amount"]')).find(function(input){
+        return input.getAttribute('aria-label')==='Amount for '+invalidAllocation.program+' (£)';
+      });
+      if(invalidAmountInput)invalidAmountInput.focus();
+      return;
+    }
     if(!Number.isFinite(amount)||amount<1){
-      setPaymentMessage('Enter a donation amount of at least £1.');
-      customGiftAmount.focus();
+      setPaymentMessage('Enter a valid donation amount.');
       return;
     }
     givingPaymentStep.hidden=false;

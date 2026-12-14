@@ -100,15 +100,15 @@
                 <fieldset class="program-list">
                   <legend>Choose a program</legend>
                   <label class="program-option is-selected">
-                    <input type="radio" name="program" value="General Sadaqah" checked />
+                    <input type="checkbox" name="program" value="General Sadaqah" />
                     <span class="program-copy">
                       <strong>General Sadaqah</strong>
                       <small data-description="Support the foundation's current community priorities.">Support the foundation's current community priorities.</small>
                     </span>
                   </label>
-                  <button class="btn red program-select-button" type="button" data-program="General Sadaqah">Choose General Sadaqah</button>
+                  <button class="btn red program-select-button" type="button" data-program="General Sadaqah" data-amount="2">Choose General Sadaqah</button>
                   <label class="program-option">
-                    <input type="radio" name="program" value="Water Wells" />
+                    <input type="checkbox" name="program" value="Water Wells" />
                     <span class="program-copy">
                       <strong>Water Wells</strong>
                       <small data-description="Help communities access clean, reliable water.">Help communities access clean, reliable water.</small>
@@ -116,7 +116,7 @@
                   </label>
                   <button class="btn red program-select-button" type="button" data-program="Water Wells" data-amount="1000">Choose Water Wells</button>
                   <label class="program-option">
-                    <input type="radio" name="program" value="Food Packs" />
+                    <input type="checkbox" name="program" value="Food Packs" />
                     <span class="program-copy">
                       <strong>Food Packs</strong>
                       <small data-description="Provide families with essential food packs.">Provide families with essential food packs.</small>
@@ -124,7 +124,7 @@
                   </label>
                   <button class="btn red program-select-button" type="button" data-program="Food Packs" data-amount="35">Choose Food Packs</button>
                   <label class="program-option">
-                    <input type="radio" name="program" value="Orphan and Child Feeding" />
+                    <input type="checkbox" name="program" value="Orphan and Child Feeding" />
                     <span class="program-copy">
                       <strong>Orphan and Child Feeding</strong>
                       <small data-description="Support regular meals for vulnerable children.">Support regular meals for vulnerable children.</small>
@@ -132,7 +132,7 @@
                   </label>
                   <button class="btn red program-select-button" type="button" data-program="Orphan and Child Feeding" data-amount="2">Choose Orphan and Child Feeding</button>
                   <label class="program-option">
-                    <input type="radio" name="program" value="Education" />
+                    <input type="checkbox" name="program" value="Education" />
                     <span class="program-copy">
                       <strong>Education</strong>
                       <small data-description="Help learners access tools and opportunities.">Help learners access tools and opportunities.</small>
@@ -140,7 +140,7 @@
                   </label>
                   <button class="btn red program-select-button" type="button" data-program="Education" data-amount="5">Choose Education</button>
                   <label class="program-option">
-                    <input type="radio" name="program" value="Livelihoods" />
+                    <input type="checkbox" name="program" value="Livelihoods" />
                     <span class="program-copy">
                       <strong>Livelihoods</strong>
                       <small data-description="Support sustainable work and independence.">Support sustainable work and independence.</small>
@@ -148,15 +148,15 @@
                   </label>
                   <button class="btn red program-select-button" type="button" data-program="Livelihoods" data-amount="100">Choose Livelihoods</button>
                   <label class="program-option">
-                    <input type="radio" name="program" value="Environmental Projects" />
+                    <input type="checkbox" name="program" value="Environmental Projects" />
                     <span class="program-copy">
                       <strong>Environmental Projects</strong>
                       <small data-description="Support tree planting and community environmental work.">Support tree planting and community environmental work.</small>
                     </span>
                   </label>
-                  <button class="btn red program-select-button" type="button" data-program="Environmental Projects">Choose Environmental Projects</button>
+                  <button class="btn red program-select-button" type="button" data-program="Environmental Projects" data-amount="2">Choose Environmental Projects</button>
                   <label class="program-option">
-                    <input type="radio" name="program" value="Mosque Construction" />
+                    <input type="checkbox" name="program" value="Mosque Construction" />
                     <span class="program-copy">
                       <strong>Mosque Construction</strong>
                       <small data-description="Support the mosque-building project.">Support the mosque-building project.</small>
@@ -164,54 +164,25 @@
                   </label>
                   <button class="btn red program-select-button" type="button" data-program="Mosque Construction" data-amount="1500">Choose Mosque Construction</button>
                   <label class="program-option">
-                    <input type="radio" name="program" value="Emergency Relief" />
+                    <input type="checkbox" name="program" value="Emergency Relief" />
                     <span class="program-copy">
                       <strong>Emergency Relief</strong>
                       <small data-description="Respond quickly to urgent hardship and care needs.">Respond quickly to urgent hardship and care needs.</small>
                     </span>
                   </label>
-                  <button class="btn red program-select-button" type="button" data-program="Emergency Relief">Choose Emergency Relief</button>
+                  <button class="btn red program-select-button" type="button" data-program="Emergency Relief" data-amount="2">Choose Emergency Relief</button>
                 </fieldset>
 
-                <fieldset class="amount-picker">
-                  <legend>Choose a donation amount <span>(GBP £)</span></legend>
-                  <div class="amount-options">
-                    <label class="amount-option is-selected" aria-label="£2 — Help provide a meal" title="Help provide a meal">
-                      <input type="radio" name="gift_amount" value="2" checked />
-                      <span>£2 meal</span>
-                    </label>
-                    <label class="amount-option" aria-label="£5 — Support a Quran" title="Support a Quran">
-                      <input type="radio" name="gift_amount" value="5" />
-                      <span>£5 Quran</span>
-                    </label>
-                    <label class="amount-option" aria-label="£35 — Food pack" title="Food pack">
-                      <input type="radio" name="gift_amount" value="35" />
-                      <span>£35 food pack</span>
-                    </label>
-                    <label class="amount-option" aria-label="£100 — Support a livelihood" title="Support a livelihood">
-                      <input type="radio" name="gift_amount" value="100" />
-                      <span>£100 livelihood</span>
-                    </label>
-                    <label class="amount-option" aria-label="£1,000 — Water well" title="Water well">
-                      <input type="radio" name="gift_amount" value="1000" />
-                      <span>£1,000 water well</span>
-                    </label>
-                    <label class="amount-option" aria-label="£1,500 — Build a Mosque" title="Build a Mosque">
-                      <input type="radio" name="gift_amount" value="1500" />
-                      <span>£1,500 mosque</span>
-                    </label>
-                  </div>
+                <fieldset class="amount-picker" id="program-amount-picker" hidden>
+                  <legend>Set an amount for each program <span>(GBP £)</span></legend>
+                  <div class="program-amount-options" id="program-amount-options"></div>
                   <p class="amount-note">
-                    Suggested amounts. These are giving options, not a guarantee of
-                    exact project costs. Choose what works for you.
+                    Suggested amounts are starting points, not guaranteed project
+                    costs. You can edit each amount.
                   </p>
-                  <label class="custom-amount">
-                    Or enter another amount
-                    <input type="number" id="custom-gift-amount" min="1" step="0.01" inputmode="decimal" placeholder="Other amount in GBP (£)" />
-                  </label>
                 </fieldset>
 
-                <fieldset class="amount-picker" id="gift-frequency-picker">
+                <fieldset class="amount-picker" id="gift-frequency-picker" hidden>
                   <legend>How often would you like to give?</legend>
                   <div class="amount-options">
                     <label class="amount-option frequency-option is-selected">
