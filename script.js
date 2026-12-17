@@ -120,9 +120,11 @@ if(giftConfigurator){
   var givingPaymentStep=document.getElementById('giving-payment-step');
   var programStep=document.getElementById('program-step');
   var detailsStep=document.getElementById('gift-details-step');
+  var frequencyStep=document.getElementById('gift-frequency-step');
   var selectedProgram=null;
   var amountInput=document.getElementById('gift-amount-input');
   var continueToDetails=document.getElementById('continue-to-details');
+  var continueToFrequency=document.getElementById('continue-to-frequency');
   var continueToPayment=document.getElementById('continue-to-payment');
   var giftFormFeedback=document.getElementById('gift-form-feedback');
   var frequencyInputs=giftConfigurator.querySelectorAll('input[name="gift_frequency"]');
@@ -219,7 +221,7 @@ if(giftConfigurator){
     });
     if(selectedButton)selectedButton.focus();
   });
-  continueToPayment.addEventListener('click',function(){
+  continueToFrequency.addEventListener('click',function(){
     var amount=updateMonthlyGift();
     if(!Number.isFinite(amount)||amount<1){
       giftFormFeedback.textContent='Enter a donation amount of at least £1.';
@@ -229,15 +231,30 @@ if(giftConfigurator){
     }
     giftFormFeedback.hidden=true;
     detailsStep.hidden=true;
+    frequencyStep.hidden=false;
+    frequencyStep.scrollIntoView({behavior:'smooth',block:'nearest'});
+    var selectedFrequency=giftConfigurator.querySelector('input[name="gift_frequency"]:checked');
+    if(selectedFrequency)selectedFrequency.focus();
+  });
+  document.getElementById('back-to-amount').addEventListener('click',function(){
+    frequencyStep.hidden=true;
+    detailsStep.hidden=false;
+    detailsStep.scrollIntoView({behavior:'smooth',block:'nearest'});
+    amountInput.focus();
+  });
+  continueToPayment.addEventListener('click',function(){
+    updateMonthlyGift();
+    giftFormFeedback.hidden=true;
+    frequencyStep.hidden=true;
     givingPaymentStep.hidden=false;
     setPaymentMessage('Payment processing is not connected yet. Contact us to arrange your donation.');
     var firstOption=givingPaymentStep.querySelector('.payment-option');
     if(firstOption)firstOption.focus();
   });
-  document.getElementById('back-to-details').addEventListener('click',function(){
+  document.getElementById('back-to-frequency').addEventListener('click',function(){
     givingPaymentStep.hidden=true;
-    detailsStep.hidden=false;
-    detailsStep.scrollIntoView({behavior:'smooth',block:'nearest'});
+    frequencyStep.hidden=false;
+    frequencyStep.scrollIntoView({behavior:'smooth',block:'nearest'});
     continueToPayment.focus();
   });
 }
