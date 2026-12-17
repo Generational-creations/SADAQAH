@@ -97,104 +97,96 @@
 
             <div class="giving-panel">
               <div class="giving-card" id="monthly-gift-form">
-                <fieldset class="program-list">
-                  <legend>Choose a program</legend>
-                  <label class="program-option is-selected">
-                    <input type="checkbox" name="program" value="General Sadaqah" />
+                <fieldset class="program-list" id="program-step">
+                  <legend><span>Step 1 of 3</span> Choose a program</legend>
+                  <button class="program-option is-selected" type="button" aria-pressed="true" data-program="General Sadaqah" data-amount="2">
                     <span class="program-copy">
                       <strong>General Sadaqah</strong>
                       <small data-description="Support the foundation's current community priorities.">Support the foundation's current community priorities.</small>
                     </span>
-                  </label>
-                  <button class="btn red program-select-button" type="button" data-program="General Sadaqah" data-amount="2">Choose General Sadaqah</button>
-                  <label class="program-option">
-                    <input type="checkbox" name="program" value="Water Wells" />
+                  </button>
+                  <button class="program-option" type="button" aria-pressed="false" data-program="Water Wells" data-amount="1000">
                     <span class="program-copy">
                       <strong>Water Wells</strong>
                       <small data-description="Help communities access clean, reliable water.">Help communities access clean, reliable water.</small>
                     </span>
-                  </label>
-                  <button class="btn red program-select-button" type="button" data-program="Water Wells" data-amount="1000">Choose Water Wells</button>
-                  <label class="program-option">
-                    <input type="checkbox" name="program" value="Food Packs" />
+                  </button>
+                  <button class="program-option" type="button" aria-pressed="false" data-program="Food Packs" data-amount="35">
                     <span class="program-copy">
                       <strong>Food Packs</strong>
                       <small data-description="Provide families with essential food packs.">Provide families with essential food packs.</small>
                     </span>
-                  </label>
-                  <button class="btn red program-select-button" type="button" data-program="Food Packs" data-amount="35">Choose Food Packs</button>
-                  <label class="program-option">
-                    <input type="checkbox" name="program" value="Orphan and Child Feeding" />
+                  </button>
+                  <button class="program-option" type="button" aria-pressed="false" data-program="Orphan and Child Feeding" data-amount="2">
                     <span class="program-copy">
                       <strong>Orphan and Child Feeding</strong>
                       <small data-description="Support regular meals for vulnerable children.">Support regular meals for vulnerable children.</small>
                     </span>
-                  </label>
-                  <button class="btn red program-select-button" type="button" data-program="Orphan and Child Feeding" data-amount="2">Choose Orphan and Child Feeding</button>
-                  <label class="program-option">
-                    <input type="checkbox" name="program" value="Education" />
+                  </button>
+                  <button class="program-option" type="button" aria-pressed="false" data-program="Education" data-amount="5">
                     <span class="program-copy">
                       <strong>Education</strong>
                       <small data-description="Help learners access tools and opportunities.">Help learners access tools and opportunities.</small>
                     </span>
-                  </label>
-                  <button class="btn red program-select-button" type="button" data-program="Education" data-amount="5">Choose Education</button>
-                  <label class="program-option">
-                    <input type="checkbox" name="program" value="Livelihoods" />
+                  </button>
+                  <button class="program-option" type="button" aria-pressed="false" data-program="Livelihoods" data-amount="100">
                     <span class="program-copy">
                       <strong>Livelihoods</strong>
                       <small data-description="Support sustainable work and independence.">Support sustainable work and independence.</small>
                     </span>
-                  </label>
-                  <button class="btn red program-select-button" type="button" data-program="Livelihoods" data-amount="100">Choose Livelihoods</button>
-                  <label class="program-option">
-                    <input type="checkbox" name="program" value="Environmental Projects" />
+                  </button>
+                  <button class="program-option" type="button" aria-pressed="false" data-program="Environmental Projects" data-amount="2">
                     <span class="program-copy">
                       <strong>Environmental Projects</strong>
                       <small data-description="Support tree planting and community environmental work.">Support tree planting and community environmental work.</small>
                     </span>
-                  </label>
-                  <button class="btn red program-select-button" type="button" data-program="Environmental Projects" data-amount="2">Choose Environmental Projects</button>
-                  <label class="program-option">
-                    <input type="checkbox" name="program" value="Mosque Construction" />
+                  </button>
+                  <button class="program-option" type="button" aria-pressed="false" data-program="Mosque Construction" data-amount="1500">
                     <span class="program-copy">
                       <strong>Mosque Construction</strong>
                       <small data-description="Support the mosque-building project.">Support the mosque-building project.</small>
                     </span>
-                  </label>
-                  <button class="btn red program-select-button" type="button" data-program="Mosque Construction" data-amount="1500">Choose Mosque Construction</button>
-                  <label class="program-option">
-                    <input type="checkbox" name="program" value="Emergency Relief" />
+                  </button>
+                  <button class="program-option" type="button" aria-pressed="false" data-program="Emergency Relief" data-amount="2">
                     <span class="program-copy">
                       <strong>Emergency Relief</strong>
                       <small data-description="Respond quickly to urgent hardship and care needs.">Respond quickly to urgent hardship and care needs.</small>
                     </span>
-                  </label>
-                  <button class="btn red program-select-button" type="button" data-program="Emergency Relief" data-amount="2">Choose Emergency Relief</button>
+                  </button>
+                  <button class="btn gift-start" id="continue-to-details" type="button">Next <span aria-hidden="true">→</span></button>
                 </fieldset>
 
-                <fieldset class="amount-picker" id="program-amount-picker" hidden>
-                  <legend>Set an amount for each program <span>(GBP £)</span></legend>
-                  <div class="program-amount-options" id="program-amount-options"></div>
-                  <p class="amount-note">
-                    Suggested amounts are starting points, not guaranteed project
-                    costs. You can edit each amount.
-                  </p>
-                </fieldset>
+                <div class="gift-details-step" id="gift-details-step" hidden>
+                  <fieldset class="amount-picker">
+                    <legend><span>Step 2 of 3</span> Choose your amount <span>(GBP £)</span></legend>
+                    <label class="custom-amount">
+                      <span>Donation amount (£)</span>
+                      <input type="number" id="gift-amount-input" min="1" step="0.01" inputmode="decimal" value="2" />
+                    </label>
+                    <p class="amount-note">
+                      Suggested amounts are starting points, not guaranteed project
+                      costs. You can edit the amount.
+                    </p>
+                  </fieldset>
 
-                <fieldset class="amount-picker" id="gift-frequency-picker" hidden>
-                  <legend>How often would you like to give?</legend>
-                  <div class="amount-options">
-                    <label class="amount-option frequency-option is-selected">
-                      <input type="radio" name="gift_frequency" value="Once" checked />
-                      <span>One time</span>
-                    </label>
-                    <label class="amount-option frequency-option">
-                      <input type="radio" name="gift_frequency" value="Monthly" />
-                      <span>Monthly</span>
-                    </label>
+                  <fieldset class="amount-picker" id="gift-frequency-picker">
+                    <legend>How often would you like to give?</legend>
+                    <div class="amount-options">
+                      <label class="amount-option frequency-option is-selected">
+                        <input type="radio" name="gift_frequency" value="Once" checked />
+                        <span>One time</span>
+                      </label>
+                      <label class="amount-option frequency-option">
+                        <input type="radio" name="gift_frequency" value="Monthly" />
+                        <span>Monthly</span>
+                      </label>
+                    </div>
+                  </fieldset>
+                  <div class="gift-step-navigation">
+                    <button class="btn gift-back" id="back-to-program" type="button">Back</button>
+                    <button class="btn gift-start" id="continue-to-payment" type="button">Next <span aria-hidden="true">→</span></button>
                   </div>
-                </fieldset>
+                </div>
 
                 <div class="gift-summary" aria-live="polite">
                   <div>
@@ -205,14 +197,13 @@
                   <strong class="summary-amount" id="gift-summary-amount">£2</strong>
                 </div>
 
-                <button class="btn gift-start" id="start-monthly-gift" type="button" aria-expanded="false" aria-controls="giving-payment-step">
-                  See ways to arrange your gift <span aria-hidden="true">→</span>
-                </button>
                 <p class="gift-form-feedback" id="gift-form-feedback" role="status" aria-live="polite" tabindex="-1" hidden></p>
 
                 <div class="giving-payment-step" id="giving-payment-step" hidden>
+                  <p class="payment-step-title"><strong>Step 3 of 3</strong> Choose how to arrange your gift</p>
                   <b>Payment processing is not connected yet.</b>
                   <p>Do not enter payment details here. Contact us to arrange your gift.</p>
+                  <button class="btn gift-back" id="back-to-details" type="button">Back</button>
                   <div class="payment-options" role="group" aria-label="Payment method">
                     <button class="payment-option" type="button" aria-expanded="false" aria-controls="mobile-money-panel" data-payment="Mobile money">
                       <span class="payment-icon" aria-hidden="true">
