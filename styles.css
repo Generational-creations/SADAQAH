@@ -1209,6 +1209,11 @@ section {
 .program-list[hidden] {
   display: none;
 }
+.gift-details-step[hidden],
+.gift-frequency-step[hidden],
+.giving-payment-step[hidden] {
+  display: none;
+}
 .program-option {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
